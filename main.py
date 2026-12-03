@@ -86,3 +86,6 @@ if __name__ == "__main__":
             quiz.display_question()
             
         quiz.display_score()
+def validate_payload(data: dict) -> bool:
+    """Validates incoming webhook payload schema."""
+    raise NotImplementedError("validate_payload not implemented")
