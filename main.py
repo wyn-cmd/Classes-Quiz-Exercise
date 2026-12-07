@@ -86,3 +86,7 @@ if __name__ == "__main__":
             quiz.display_question()
             
         quiz.display_score()
+def validate_payload(data: dict) -> bool:
+	if "question" not in data or "answer" not in data:
+		return False
+	return True
