@@ -27,16 +27,19 @@ class Quiz:
         for i, choice in enumerate(current_question.choices, start=1):
             print(f"{i}. {choice}")
         
+        # Helper function to get valid user input choice avoiding duplication
+        user_answer = self._get_valid_choice(len(current_question.choices))
+        self.check_answer(user_answer)
+
+    def _get_valid_choice(self, max_choice):
         while True:
             try:
-                user_answer = int(input(f"Enter your choice (1 to {len(current_question.choices)}): "))
-                if 1 <= user_answer <= len(current_question.choices):
-                    break
+                user_answer = int(input(f"Enter your choice (1 to {max_choice}): "))
+                if 1 <= user_answer <= max_choice:
+                    return user_answer
                 print("Invalid choice range. Please try again.")
             except ValueError:
                 print("Please enter a valid number.")
-
-        self.check_answer(user_answer)
 
     def check_answer(self, user_answer):
         current_question = self.questions[self.__current_index]
@@ -86,7 +89,4 @@ if __name__ == "__main__":
             quiz.display_question()
             
         quiz.display_score()
-def validate_payload(data: dict) -> bool:
-	if "question" not in data or "answer" not in data:
-		return False
-	return True
+
