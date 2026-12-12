@@ -32,6 +32,9 @@ class Quiz:
         self.check_answer(user_answer)
 
     def _get_valid_choice(self, max_choice):
+        # Prevent an infinite loop when a question has no choices.
+        if max_choice < 1:
+            raise ValueError("max_choice must be at least 1.")
         while True:
             try:
                 user_answer = int(input(f"Enter your choice (1 to {max_choice}): "))
